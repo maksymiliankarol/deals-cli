@@ -25,7 +25,7 @@ unset DEALS_API_URL
 then run commands like
 
 ```bash
-go run . sell --content "used road bike, size M"
+go run ./cmd/deals sell --content "used road bike, size M"
 ```
 
 # Releasing
@@ -35,7 +35,7 @@ Check if codebase is healthy
 ```bash
 gofmt -l .       
 go vet ./... 
-go build ./...
+go build -o deals ./cmd/deals
 ```
 
 Get previous and add new tag

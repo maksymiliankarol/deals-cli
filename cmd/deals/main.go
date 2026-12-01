@@ -11,15 +11,15 @@ Usage:
   deals <command> [options]
 
 Commands:
-  buy    Post a "wanted" listing so sellers can find you
-  sell   Find buyers for something you have
-  help   Show this help
+  buy      Post a "wanted" listing so sellers can find you
+  sell     Find buyers for something you have
+  version  Show the installed version
+  help     Show this help
 
 Buy:
   deals buy --content TEXT --email EMAIL --phone PHONE
-  
-	Your content is visible to sellers. Email and phone are stored
-  privately and never shown in search results.
+    Your content is visible to sellers. Email and phone are stored
+    privately and never shown in search results.
 
 Sell:
   deals sell --content TEXT        Search for buyers (nothing is saved)
@@ -27,6 +27,9 @@ Sell:
   deals sell ID                    Search using saved listing ID
   deals sell list                  Show saved listings
   deals sell delete ID             Delete a saved listing
+
+Environment:
+  DEALS_API_URL   Use a different API server (default: production)
 `
 
 var commands = map[string]func(args []string) error{
@@ -41,8 +44,12 @@ func main() {
 	}
 
 	name := os.Args[1]
-	if name == "help" || name == "-h" || name == "--help" {
+	switch name {
+	case "help", "-h", "--help":
 		fmt.Print(help)
+		return
+	case "version", "-v", "--version":
+		fmt.Println("deals", currentVersion())
 		return
 	}
 
