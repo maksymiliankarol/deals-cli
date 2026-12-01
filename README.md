@@ -33,7 +33,8 @@ go run ./cmd/deals sell --content "used road bike, size M"
 Check if codebase is healthy
 
 ```bash
-gofmt -l .       
+gofmt -l .     
+gofmr -w . # if previous command shows something  
 go vet ./... 
 go build -o deals ./cmd/deals
 ```
