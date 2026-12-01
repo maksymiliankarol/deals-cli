@@ -1,3 +1,13 @@
+# Installation
+
+```bash
+curl -fsSL https://deals-api.metalogrom.com/cli | sh
+```
+
+```bash
+curl -fsSL https://deals-api.metalogrom.com/cli | DEALS_VERSION=v0.1.0 DEALS_INSTALL_DIR=/usr/local/bin sh
+```
+
 # Dev
 
 Set a dev server URL once per terminal session
@@ -18,10 +28,28 @@ then run commands like
 go run . sell --content "used road bike, size M"
 ```
 
-How Notion installs
+# Releasing
+
+Check if codebase is healthy
 
 ```bash
-curl -fsSL https://ntn.dev | bash
+gofmt -l .       
+go vet ./... 
+go build ./...
 ```
 
-# Releasing
+Get previous and add new tag
+
+```bash
+git describe --tags --abbrev=0
+
+git tag -a v0.1.0 -m "First public release: buy, sell, saved listings"
+
+git push origin v0.1.0
+```
+
+Check new tag
+
+```bash
+git show v0.1.0
+```
