@@ -9,7 +9,7 @@
 
 set -eu
 
-REPO="<your-user>/deals-cli"
+REPO="maksymiliankarol/deals-cli"
 
 say() { printf '%s\n' "$*"; }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
