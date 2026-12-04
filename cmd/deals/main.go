@@ -5,36 +5,28 @@ import (
 	"os"
 )
 
-const help = `deals - find deals with semantic search
-
-Usage:
-  deals <command> [options]
+const help = `Deals - find deals with semantic search
 
 Commands:
-  buy      Post a "wanted" listing so sellers can find you
-  sell     Find buyers for something you have
-  version  Show the installed version
-  help     Show this help
-
-Buy:
-  deals buy --content TEXT --email EMAIL --phone PHONE
-    Your content is visible to sellers. Email and phone are stored
-    privately and never shown in search results.
-
-Sell:
-  deals sell --content TEXT        Search for buyers (nothing is saved)
-  deals sell add --content TEXT    Save a listing locally (no search)
-  deals sell ID                    Search using saved listing ID
-  deals sell list                  Show saved listings
-  deals sell delete ID             Delete a saved listing
-
-Environment:
-  DEALS_API_URL   Use a different API server (default: production)
+  deals buy --content TEXT --email EMAIL --phone PHONE   Post a wanted listing (email and phone stay private)
+  deals sell --content TEXT                              Search for buyers
+  deals sell add --content TEXT                          Save a listing locally
+  deals sell list                                        Show saved listings
+  deals sell ID                                          Search using a saved listing
+  deals sell delete ID                                   Delete a saved listing
+  deals unlock ID                                        Pay to unlock a listing's contact details
+	deals unlocked list                                    Show your unlocked listings
+	deals update                                           Update to the latest version
+  deals version                                          Show the installed version
+  deals help                                             Show this help
 `
 
 var commands = map[string]func(args []string) error{
-	"buy":  runBuy,
-	"sell": runSell,
+	"buy":      runBuy,
+	"sell":     runSell,
+	"unlock":   runUnlock,
+	"unlocked": runUnlocked,
+	"update":   runUpdate,
 }
 
 func main() {

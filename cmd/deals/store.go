@@ -19,56 +19,69 @@ type store struct {
 	Listings []listing `json:"listings"`
 }
 
-// storePath is ~/.config/deals/listings.json on Linux, with the
-// equivalent per-user config folder on macOS and Windows.
-func storePath() (string, error) {
+// dataPath is ~/.config/deals/<name> on Linux, with the equivalent
+// per-user config folder on macOS.
+func dataPath(name string) (string, error) {
 	dir, err := os.UserConfigDir()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(dir, "deals", "listings.json"), nil
+	return filepath.Join(dir, "deals", name), nil
 }
 
-func loadStore() (*store, error) {
-	path, err := storePath()
+// readJSON loads a data file into v. A missing file is fine: v stays untouched.
+func readJSON(name string, v any) error {
+	path, err := dataPath(name)
 	if err != nil {
-		return nil, err
+		return err
 	}
 	data, err := os.ReadFile(path)
 	if errors.Is(err, os.ErrNotExist) {
-		return &store{NextID: 1}, nil
+		return nil
 	}
 	if err != nil {
-		return nil, err
+		return err
 	}
-	var s store
-	if err := json.Unmarshal(data, &s); err != nil {
-		return nil, fmt.Errorf("corrupt file %s: %w", path, err)
+	if err := json.Unmarshal(data, v); err != nil {
+		return fmt.Errorf("corrupt file %s: %w", path, err)
 	}
-	if s.NextID < 1 {
-		s.NextID = 1
-	}
-	return &s, nil
+	return nil
 }
 
-func (s *store) write() error {
-	path, err := storePath()
+// writeJSON saves v so that only your user can read it. It writes a temp file
+// first and renames it, so a crash can't leave a half-written file.
+func writeJSON(name string, v any) error {
+	path, err := dataPath(name)
 	if err != nil {
 		return err
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return err
 	}
-	data, err := json.MarshalIndent(s, "", "  ")
+	data, err := json.MarshalIndent(v, "", "  ")
 	if err != nil {
 		return err
 	}
-	// Write to a temp file, then rename, so a crash can't leave a half-written file.
 	tmp := path + ".tmp"
 	if err := os.WriteFile(tmp, data, 0o600); err != nil {
 		return err
 	}
 	return os.Rename(tmp, path)
+}
+
+func loadStore() (*store, error) {
+	s := &store{NextID: 1}
+	if err := readJSON("listings.json", s); err != nil {
+		return nil, err
+	}
+	if s.NextID < 1 {
+		s.NextID = 1
+	}
+	return s, nil
+}
+
+func (s *store) write() error {
+	return writeJSON("listings.json", s)
 }
 
 func saveListing(content string) (listing, error) {

@@ -49,6 +49,8 @@ git tag -a v0.1.0 -m "First public release: buy, sell, saved listings"
 git push origin v0.1.0
 ```
 
+**API** Go to `deals-api` and bump `LATEST_CLI_VERSION` var and `pnpm run deploy`
+
 Check new tag
 
 ```bash
