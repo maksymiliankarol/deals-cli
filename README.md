@@ -34,7 +34,7 @@ Check if codebase is healthy
 
 ```bash
 gofmt -l .     
-gofmr -w . # if previous command shows something  
+gofmt -w . # if previous command shows something  
 go vet ./... 
 go build -o deals ./cmd/deals
 ```
