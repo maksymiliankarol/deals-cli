@@ -3,17 +3,16 @@ package main
 import (
 	"fmt"
 	"os"
-	"strings"
 )
 
-const logo = `
+const help = `
 ▆▆▆▆▆▆▆▆▆▆▆▆
 ▆▆▆▆    ▆▆▆▆
 ▆▆▆▆▆  ▆▆▆▆▆
 ▆▆▆  ▆▆  ▆▆▆
-▆▆▆▆▆▆▆▆▆▆▆▆`
+▆▆▆▆▆▆▆▆▆▆▆▆
 
-const help = `MOG Deals - Semantic search marketplace
+Metalogrom Deals - Semantic search marketplace
 
 Commands:
   deals buy --content TEXT --email EMAIL --phone PHONE   Post a wanted listing (email and phone stay private)
@@ -28,10 +27,10 @@ Commands:
   deals version                                          Show the installed version
   deals help                                             Show this help
 
-  Website: https://metalogrom.com/applications-and-software/deals/
+  Docs: https://metalogrom.com/applications-and-software/deals/
 `
 
-var commands = map[string]func(args []string) error{
+var commands = map[string]func([]string) error{
 	"buy":      runBuy,
 	"sell":     runSell,
 	"unlock":   runUnlock,
@@ -39,27 +38,16 @@ var commands = map[string]func(args []string) error{
 	"update":   runUpdate,
 }
 
-func printHelp() {
-	// Plain text when piped or when colors are disabled.
-	info, err := os.Stdout.Stat()
-	if err != nil || info.Mode()&os.ModeCharDevice == 0 || os.Getenv("NO_COLOR") != "" {
-		fmt.Print(help)
-		return
-	}
-	title, rest, _ := strings.Cut(help, "\n")
-	fmt.Printf("\x1b[38;2;115;135;16m%s\n\n%s\x1b[0m\n%s", logo, title, rest)
-}
-
 func main() {
 	if len(os.Args) < 2 {
-		printHelp()
+		fmt.Print(help)
 		return
 	}
 
 	name := os.Args[1]
 	switch name {
 	case "help", "-h", "--help":
-		printHelp()
+		fmt.Print(help)
 		return
 	case "version", "-v", "--version":
 		fmt.Println("deals", currentVersion())
