@@ -14,6 +14,8 @@ type match struct {
 	Content   string  `json:"content"`
 	CreatedAt string  `json:"created_at"`
 	Score     float64 `json:"score"`
+	BudgetMin int			`json:"budget_min"`
+	BudgetMax int 		`json:"budget_max"`
 }
 
 func runSell(args []string) error {
@@ -112,7 +114,7 @@ func search(query string) error {
 		return nil
 	}
 	for _, m := range matches {
-		fmt.Printf("#%d  score %.2f  %s\n    %s\n", m.ID, m.Score, m.CreatedAt, clean(m.Content))
+		fmt.Printf("#%d  score %.2f  %s  budget $%d-%d\n    %s\n", m.ID, m.Score, m.CreatedAt, m.BudgetMin, m.BudgetMax, clean(m.Content))
 	}
 	return nil
 }

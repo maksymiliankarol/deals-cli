@@ -33,6 +33,8 @@ go run ./cmd/deals sell --content "used road bike, size M"
 Check if codebase is healthy
 
 ```bash
+git status # needs to be empty
+
 gofmt -l .     
 gofmt -w . # if previous command shows something  
 go vet ./... 
@@ -48,8 +50,6 @@ git tag -a v0.1.0 -m "First public release: buy, sell, saved listings"
 
 git push origin v0.1.0
 ```
-
-**API** Go to `deals-api` and bump `LATEST_CLI_VERSION` var and `pnpm run deploy`
 
 Check new tag
 

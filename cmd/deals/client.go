@@ -58,7 +58,7 @@ func post(path string, body, out any) error {
 func statusError(code int) error {
 	switch {
 	case code == http.StatusBadRequest:
-		return errors.New("the server rejected your input; check that the email and phone number look valid")
+		return errors.New("the server rejected your input; check the email and phone, and keep contact details out of --content, and keep the budget max withing 5x the min")
 	case code == http.StatusNotFound:
 		return errors.New("not found: check the listing ID")
 	case code == http.StatusTooManyRequests:

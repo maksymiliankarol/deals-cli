@@ -98,6 +98,8 @@ func validCheckoutURL(s string) bool {
 	return err == nil && u.Scheme == "https" && u.Host == "checkout.stripe.com"
 }
 
+var errGone = errors.New("this listing is no longer available; if you paid, you will be refunded")
+
 // checkPaid asks the API whether the session has been paid. It returns the
 // listing when it has, and false while the payment is still pending.
 func checkPaid(id int, sessionID string) (unlockedListing, bool, error) {
@@ -115,6 +117,11 @@ func checkPaid(id int, sessionID string) (unlockedListing, bool, error) {
 			return unlockedListing{}, false, errors.New("unexpected response from server")
 		}
 		return l, true, nil
+	case http.StatusGone:
+		if err := removePending(id); err != nil {
+			return unlockedListing{}, false, err
+		}
+		return unlockedListing{}, false, errGone
 	default:
 		return unlockedListing{}, false, statusError(status)
 	}
@@ -129,6 +136,9 @@ func waitForPayment(id int, sessionID string) (unlockedListing, error) {
 		time.Sleep(delay)
 
 		l, paid, err := checkPaid(id, sessionID)
+		if errors.Is(err, errGone) {
+			return unlockedListing{}, err // sold to someone else: resuming won't help
+		}
 		if err != nil {
 			return unlockedListing{}, fmt.Errorf("%w (run deals unlock %d again to resume)", err, id)
 		}
@@ -176,6 +186,6 @@ func runUnlocked(args []string) error {
 }
 
 func printUnlocked(l unlockedListing) {
-	fmt.Printf("#%d  %s\n    %s\n    email: %s\n    phone: %s\n",
-		l.ID, clean(l.CreatedAt), clean(l.Content), clean(l.Email), clean(l.Phone))
+	fmt.Printf("#%d  %s\n    %s\n    budget: $%d-%d\n    email: %s\n    phone: %s\n",
+		l.ID, clean(l.CreatedAt), clean(l.Content), l.BudgetMin, l.BudgetMax, clean(l.Email), clean(l.Phone))
 }
