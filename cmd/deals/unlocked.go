@@ -16,7 +16,7 @@ type unlockedListing struct {
 	Content   string `json:"content"`
 	Email     string `json:"email"`
 	Phone     string `json:"phone"`
-	BudgetMin int 	 `json:"budget_min"`
+	BudgetMin int    `json:"budget_min"`
 	BudgetMax int    `json:"budget_max"`
 	CreatedAt string `json:"created_at"`
 }

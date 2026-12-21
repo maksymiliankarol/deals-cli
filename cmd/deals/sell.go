@@ -14,8 +14,8 @@ type match struct {
 	Content   string  `json:"content"`
 	CreatedAt string  `json:"created_at"`
 	Score     float64 `json:"score"`
-	BudgetMin int			`json:"budget_min"`
-	BudgetMax int 		`json:"budget_max"`
+	BudgetMin int     `json:"budget_min"`
+	BudgetMax int     `json:"budget_max"`
 }
 
 func runSell(args []string) error {
