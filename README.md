@@ -28,13 +28,24 @@ then run commands like
 go run ./cmd/deals sell --content "used road bike, size M"
 ```
 
+# Git push
+
+```bash
+git status
+gofmt -l .     
+gofmt -w . # if previous command shows
+
+git add .
+git commit -m "message"
+git push
+```
+
 # Releasing
 
 Check if codebase is healthy
 
 ```bash
 git status # needs to be empty
-
 gofmt -l .     
 gofmt -w . # if previous command shows something  
 go vet ./... 

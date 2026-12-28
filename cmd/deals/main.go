@@ -6,11 +6,12 @@ import (
 )
 
 const help = `
-▆▆▆▆▆▆▆▆▆▆▆▆
-▆▆▆▆    ▆▆▆▆
-▆▆▆▆▆  ▆▆▆▆▆
-▆▆▆  ▆▆  ▆▆▆
-▆▆▆▆▆▆▆▆▆▆▆▆
+#####
+#   #
+## ##
+# # #
+#   #
+#####
 
 Metalogrom Deals - Semantic search marketplace
 
@@ -33,7 +34,7 @@ Buy flags (all required):
   --phone PHONE                    Your phone (private until unlocked)
   --budget MIN-MAX                 USD, max up to 5x min, e.g. 2000-10000
 
-Docs: https://metalogrom.com/applications-and-software/deals/
+Docs: https://metalogrom.com/projects/deals/cli-docs
 `
 
 var commands = map[string]func([]string) error{
